@@ -1,0 +1,20 @@
+# 用户数据不进仓库。插件文件夹里只留代码。
+# 素材走符号链接，指向本机素材盘，绝不能提交。
+assets
+
+node_modules/
+
+# 配乐判断规则：这是用户自己改的预设（代码里有内置 DEFAULT_RULES 兜底），
+# 文件里可能含个人偏好内容，不要发布。
+prompts/*.json
+!prompts/.gitkeep
+
+# 每局的配乐记录（局号 + 这一层挑了什么曲）
+music/*.json
+!music/.gitkeep
+
+# 临时与备份
+*.tmp
+*.bak
+*.bak-*
+*dsh-vn-backup*

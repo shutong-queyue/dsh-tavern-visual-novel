@@ -1,0 +1,59 @@
+视觉小说 dsh-tavern-visual-novel　安装说明
+版本 2.62.0　·　2026-12-22
+────────────────────────────────────────────
+
+一、这是个什么
+  把 Tavern 的正文区换成视觉小说横幅：立绘站位、背景图（一层里还能换场）、地点时间条、天气、
+  背景音乐与环境音、逐句翻页；生图插件出的图按世界书的挂载句插进阅读流当 CG。
+  只负责「显示」，一句配音代码都没有 —— 不装酒馆配音也能单独用，装配音才会出声。
+
+二、装（两种方式，任选一种）
+  A. 从 GitHub 装（推荐，以后能一键更新）
+     设置 → DSH Tavern → 插件 → 粘贴仓库地址：
+       https://github.com/shutong-queyue/dsh-tavern-visual-novel
+     装完完全退出 DSH 重开。以后同一页提示新版本，点「更新」即可（只换代码，不动数据）。
+  B. 手动放文件夹 / 上传 ZIP
+     1. 把整个 dsh-tavern-visual-novel 文件夹，放进：
+          C:\Users\<你的用户名>\.dsh\profile-data\tavern\data\plugins\
+        放完应该是：
+          ...\plugins\dsh-tavern-visual-novel\index.mjs
+          ...\plugins\dsh-tavern-visual-novel\client.js
+          ...\plugins\dsh-tavern-visual-novel\package.json
+        ※ 文件夹名字必须是 dsh-tavern-visual-novel，别改名。
+        也可以下载 Release 里的 dsh-tavern-visual-novel-2.62.0.zip，在插件页「上传 ZIP」装。
+     2. 完全退出 DSH（托盘 / 任务管理器里也确认关掉了），再重新打开。
+     3. 左侧栏底部会出现 🎬 视觉小说；设置页多一页「设置 → 视觉小说」。
+        （入口文件 .tavern-entry.mjs / .tavern-status.json 由宿主首次扫描时自动生成，包里不带。）
+
+三、你的数据住在哪（2.62.0 起不在插件文件夹里）
+  data\tavern-visual-novel\ ：config.json（设置）、lines\（每局台词标注）、music\（每局配乐记录）、
+  prompts\audio.json（配乐提示词预设）、assets\（素材库：立绘 / 背景 / 音乐 / 音效）。
+  更新插件只换代码，不会动这些。插件目录里的 assets 是指向 data\tavern-visual-novel\assets 的目录链接；
+  第一次启动会把旧位置（插件目录）里的配置、标注、配乐记录、预设复制过来，旧文件原样保留。
+  本包不自带任何素材，首次使用请自己放素材（见第四节）。
+
+四、素材要自己放（本包不带 assets\）
+  在 data\tavern-visual-novel\assets\ 下建目录（首次启动后这条链接已经接好，插件目录里的 assets 也能放）：
+           立绘\通用\、立绘\男\、立绘\女\    文件名＝角色名_情绪.png（例：<角色名>_joy.png）
+           背景\                               文件名＝地点名.png（例：列车.png）
+           bgm\、library\ 等                  素材库/配乐（也可以用面板里的上传）
+  文件名就是角色名 / 地点名，不用一个个绑定。放好后打开 🎬 视觉小说 → 素材页最下面「体检」，
+  看六类素材各识别到几个；是 0 说明目录或文件名不对。
+
+五、第一次用，五步
+  1. 素材页 → 体检，确认素材认出来了。
+  2. 打开 🎬 视觉小说 →「显示」页最上面的「视觉小说开关」，点「开启视觉小说」（会提示自动刷新页面）。
+     （同一个开关也在 设置 → 视觉小说 里。）
+  3. 刷新后玩一轮：正文区应该变成横幅（上面背景和立绘、下面对话框），有 BGM 就会响。
+  4. 想调细节回控制台改（立绘宽度、背景压暗、立绘微动、台词标注、选项按钮…），改完不用重装。
+  5. 面板「关于与更新」页有「上手清单」（素材库 / 显示模式 / 配音联动 / 生图联动）与版本更新日志。
+
+六、包里带什么 / 不带什么
+  【带】插件程序文件（装好后自动加载） / package.json / README.md / LICENSE / CHANGELOG.md / 本说明
+  【故意不带】assets\（素材，见上）、.tavern-entry*.mjs / .tavern-status.json（宿主自动生成）、
+        你改过的配乐提示词预设、每局的配乐记录、data\ 下任何运行数据
+  【自动生成，不用管】data\tavern-visual-novel\（见第三节），以及 data\ 下几个跟着玩自动生成的小文件
+        （每局谁在台上的名单、显示 / 标注开关、素材来源开关、排障记录等）
+
+七、更多
+  功能概览与上手步骤看同目录 README.md；每个版本的更新内容看 CHANGELOG.md 或面板「关于与更新」页。
