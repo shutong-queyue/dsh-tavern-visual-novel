@@ -1,0 +1,44 @@
+{
+  "name": "dsh-tavern-visual-novel",
+  "version": "2.62.1",
+  "private": true,
+  "type": "module",
+  "title": "视觉小说",
+  "description": "把 Tavern 的正文区换成视觉小说横幅：立绘站位、背景图（一层里换场 + 交叉淡入）、地点时间条、天气、背景音乐、逐句翻页。自带素材库（两级目录、拖拽/拖文件夹上传、28 种情绪、体检、回收站），生图插件出的图按世界书的挂载句插进阅读流当 CG。配乐提示词可存几套预设切换。",
+  "keywords": [
+    "tavern",
+    "visual-novel",
+    "galgame",
+    "立绘",
+    "背景",
+    "背景音乐",
+    "正文样式",
+    "素材库",
+    "CG",
+    "分片上传",
+    "音效",
+    "拟音"
+  ],
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-tavern-plugin"
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shutong-queyue/dsh-tavern-visual-novel.git"
+  },
+  "homepage": "https://github.com/shutong-queyue/dsh-tavern-visual-novel#readme",
+  "bugs": {
+    "url": "https://github.com/shutong-queyue/dsh-tavern-visual-novel/issues"
+  },
+  "author": "shutong-queyue"
+}
